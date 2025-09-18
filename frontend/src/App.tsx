@@ -4,176 +4,96 @@
  */
 
 import React from 'react';
-import { Film, Users, Search, MessageCircle, Star, Camera } from 'lucide-react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 
+// Layout Components
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+
+// Pages
+import Home from './pages/Home';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import Dashboard from './pages/Dashboard';
+import Projects from './pages/Projects';
+import ProjectDetails from './pages/ProjectDetails';
+import Profile from './pages/Profile';
+import Chat from './pages/Chat';
+import CreateProject from './pages/CreateProject';
+import Talent from './pages/Talent';
+import TalentProfile from './pages/TalentProfile';
+import Applications from './pages/Applications';
+import NotFound from './pages/NotFound';
+
+// Context Providers
+import { AuthProvider } from './context/AuthContext';
+
+/**
+ * Main App component with routing configuration
+ * Sets up all routes, global context providers, and common UI elements
+ */
 function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50">
-      {/* Navigation Header */}
-      <nav className="bg-white shadow-soft border-b border-secondary-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <div className="flex items-center space-x-3">
-              <div className="bg-primary-600 p-2 rounded-lg">
-                <Film className="h-6 w-6 text-white" />
-              </div>
-              <h1 className="text-2xl font-bold text-secondary-900">Imazyn</h1>
-            </div>
-            
-            {/* Navigation Links */}
-            <div className="hidden md:flex items-center space-x-8">
-              <a href="#" className="text-secondary-700 hover:text-primary-600 font-medium transition-colors">
-                Projects
-              </a>
-              <a href="#" className="text-secondary-700 hover:text-primary-600 font-medium transition-colors">
-                Talent
-              </a>
-              <a href="#" className="text-secondary-700 hover:text-primary-600 font-medium transition-colors">
-                About
-              </a>
-              <button className="btn-primary">
-                Get Started
-              </button>
-            </div>
-          </div>
+    <Router>
+      {/* Global Context Providers */}
+      <AuthProvider>
+        <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50">
+          {/* Navigation Bar - appears on all pages */}
+          <Navbar />
+          
+          {/* Main Content Area - different pages based on routes */}
+          <main className="flex-1">
+            <Routes>
+              {/* Public Routes */}
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:id" element={<ProjectDetails />} />
+              <Route path="/talent" element={<Talent />} />
+              <Route path="/talent/:id" element={<TalentProfile />} />
+              
+              {/* Protected Routes - require authentication */}
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/create-project" element={<CreateProject />} />
+              <Route path="/applications" element={<Applications />} />
+              <Route path="/chat" element={<Chat />} />
+              <Route path="/chat/:conversationId" element={<Chat />} />
+              
+              {/* 404 Not Found */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+          
+          {/* Footer - appears on all pages */}
+          <Footer />
+          
+          {/* Global Toast Notifications */}
+          <Toaster 
+            position="top-right"
+            toastOptions={{
+              duration: 4000,
+              style: {
+                background: '#363636',
+                color: '#fff',
+              },
+              success: {
+                style: {
+                  background: '#059669',
+                },
+              },
+              error: {
+                style: {
+                  background: '#DC2626',
+                },
+              },
+            }}
+          />
         </div>
-      </nav>
-
-      {/* Hero Section */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-6xl font-bold text-secondary-900 mb-6">
-            Connect Filmmakers with
-            <span className="text-primary-600 block">
-              Creative Talent
-            </span>
-          </h1>
-          <p className="text-xl text-secondary-600 max-w-3xl mx-auto mb-8">
-            The collaborative platform where amateur filmmakers find their perfect crew, 
-            and creative professionals discover exciting projects to build their careers.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="btn-primary text-lg px-8 py-3">
-              Post a Project
-            </button>
-            <button className="btn-secondary text-lg px-8 py-3">
-              Find Work
-            </button>
-          </div>
-        </div>
-
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {/* Feature 1 */}
-          <div className="card">
-            <div className="bg-primary-100 p-3 rounded-lg w-fit mb-4">
-              <Users className="h-6 w-6 text-primary-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-              Find Your Crew
-            </h3>
-            <p className="text-secondary-600">
-              Connect with video editors, cinematographers, actors, musicians, and all 24 film crafts professionals.
-            </p>
-          </div>
-
-          {/* Feature 2 */}
-          <div className="card">
-            <div className="bg-accent-100 p-3 rounded-lg w-fit mb-4">
-              <Search className="h-6 w-6 text-accent-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-              Smart Matching
-            </h3>
-            <p className="text-secondary-600">
-              Advanced search by role, location, equipment, experience level, and budget to find perfect matches.
-            </p>
-          </div>
-
-          {/* Feature 3 */}
-          <div className="card">
-            <div className="bg-success-100 p-3 rounded-lg w-fit mb-4">
-              <MessageCircle className="h-6 w-6 text-success-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-              Collaborate Seamlessly
-            </h3>
-            <p className="text-secondary-600">
-              Built-in chat, file sharing, and project management tools to keep your production on track.
-            </p>
-          </div>
-
-          {/* Feature 4 */}
-          <div className="card">
-            <div className="bg-warning-100 p-3 rounded-lg w-fit mb-4">
-              <Star className="h-6 w-6 text-warning-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-              Build Your Reputation
-            </h3>
-            <p className="text-secondary-600">
-              Showcase your portfolio, get rated by collaborators, and build trust in the creative community.
-            </p>
-          </div>
-
-          {/* Feature 5 */}
-          <div className="card">
-            <div className="bg-error-100 p-3 rounded-lg w-fit mb-4">
-              <Camera className="h-6 w-6 text-error-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-              Equipment Sharing
-            </h3>
-            <p className="text-secondary-600">
-              List your cameras, lenses, and gear. Find crew members with the equipment you need.
-            </p>
-          </div>
-
-          {/* Feature 6 */}
-          <div className="card">
-            <div className="bg-primary-100 p-3 rounded-lg w-fit mb-4">
-              <Film className="h-6 w-6 text-primary-600" />
-            </div>
-            <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-              Real Projects
-            </h3>
-            <p className="text-secondary-600">
-              From indie shorts to web series - work on actual projects that build your reel and resume.
-            </p>
-          </div>
-        </div>
-
-        {/* Status Section */}
-        <div className="bg-white rounded-2xl shadow-medium p-8 text-center">
-          <div className="flex items-center justify-center space-x-2 mb-4">
-            <div className="w-3 h-3 bg-success-500 rounded-full animate-pulse"></div>
-            <span className="text-success-700 font-medium">Development Status</span>
-          </div>
-          <h2 className="text-3xl font-bold text-secondary-900 mb-4">
-            Platform Setup Complete! 🎬
-          </h2>
-          <p className="text-secondary-600 mb-6">
-            The MERN stack foundation is ready. Next steps: Build authentication, user profiles, 
-            project posting, application system, and real-time chat features.
-          </p>
-          <div className="bg-secondary-50 rounded-lg p-4 inline-block">
-            <p className="text-sm text-secondary-700">
-              <span className="font-medium">Tech Stack:</span> React 18 + TypeScript + Tailwind CSS + Node.js + Express + MongoDB + Socket.io
-            </p>
-          </div>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-secondary-900 text-white py-8 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-secondary-300">
-            © 2025 Imazyn - Collaborative Filmmaking Platform. Built with ❤️ for the creative community.
-          </p>
-        </div>
-      </footer>
-    </div>
+      </AuthProvider>
+    </Router>
   );
 }
 

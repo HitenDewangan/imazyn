@@ -7,6 +7,16 @@ import rateLimit from 'express-rate-limit';
 import { Request, Response } from 'express';
 import { logger } from '../utils/logger';
 
+// Extend Express Request type to include rateLimit property
+declare module 'express-serve-static-core' {
+  interface Request {
+    rateLimit?: {
+      resetTime?: number;
+      [key: string]: any;
+    };
+  }
+}
+
 // Custom rate limit handler
 const rateLimitHandler = (req: Request, res: Response) => {
   logger.warn('Rate limit exceeded', {
